@@ -259,7 +259,8 @@ impl ExchangeBias {
         }
         let t_reduced = temperature / self.t_b;
         let h_eb_0 = self.loop_shift_field();
-        h_eb_0 * (1.0 - t_reduced).powf(1.5)
+        let w = 1.0 - t_reduced;
+        h_eb_0 * w * w.sqrt()
     }
 
     // =========================================================================
